@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhananjai — Portfolio</title>
+  <meta name="description" content="Dhananjai — Developer, creative, and gamer. Python, C++, Bash, ICPC & Hacktoberfest participant, building a Checklist web app." />
+  <meta property="og:title" content="Dhananjai — Portfolio" />
+  <meta property="og:description" content="Interactive portfolio featuring kinetic typography, organized drawing gallery, interactive sports, and active projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/card-portrait-dog.jpg" />
+  <meta property="og:image:alt" content="Dhananjai portfolio preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dhananjai — Portfolio" />
+  <meta name="twitter:description" content="Developer, creative, and gamer — Python, C++, Bash, ICPC & Hacktoberfest participant." />
+  <meta name="twitter:image" content="assets/card-portrait-dog.jpg" />
+  <meta name="theme-color" content="#E84C3D" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23E84C3D'/%3E%3Cpolygon points='14,7 26,7 33,14 33,26 26,33 14,33 7,26 7,14' fill='none' stroke='%230E0E10' stroke-width='2.6'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%230E0E10'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
+</head>
+<body>
+  <!-- =========================================================
+       CINEMATIC KINETIC INTRO (Inspired by Spark-to-Growth reel)
+       Smoothly transitions directly into the live portfolio hero
+       ========================================================= -->
+  <div class="intro-overlay" id="introOverlay" aria-label="Portfolio intro animation">
+    <!-- Drifting luminous aurora rings -->
+    <div class="intro-aurora intro-aurora-a" aria-hidden="true"></div>
+    <div class="intro-aurora intro-aurora-b" aria-hidden="true"></div>
+    <div class="intro-dot-grid" aria-hidden="true"></div>
+
+    <!-- Sweeping orbital arcs (Beat 2) -->
+    <svg class="intro-arcs" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="intro-arc" d="M -120 740 Q 600 -240 1320 740" />
+      <path class="intro-arc intro-arc-2" d="M -120 -40 Q 600 940 1320 -40" />
+    </svg>
+
+    <!-- Rotating 8-petal glowing spark emblem -->
+    <div class="intro-spark-floater" id="introSparkFloater" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="52" height="52" fill="currentColor">
+        <g transform="translate(32 32)">
+          <ellipse rx="7" ry="22" transform="rotate(0)" />
+          <ellipse rx="7" ry="22" transform="rotate(45)" />
+          <ellipse rx="7" ry="22" transform="rotate(90)" />
+          <ellipse rx="7" ry="22" transform="rotate(135)" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Animated cursor pointer that glides in & clicks the Spark pill -->
+    <div class="intro-cursor" id="introCursor" aria-hidden="true">
+      <svg viewBox="0 0 28 32" width="26" height="30" fill="currentColor">
+        <path d="M4 2 L24 15 L14 17.5 L10.5 28 Z" />
+      </svg>
+    </div>
+
+    <!-- Rotating glowing diamond frame (Beat 2/3 video homage) -->
+    <div class="intro-diamond" id="introDiamond" aria-hidden="true"></div>
+
+    <!-- Intro Scenes -->
+    <div class="intro-stage">
+      <!-- Beat 1: Everything starts with a [Spark *] -->
+      <div class="intro-scene intro-scene-1 is-active" id="introScene1">
+        <span class="intro-accent">Everything</span>
+        <span class="intro-plain">starts with a</span>
+        <span class="intro-spark-pill">
+          <span class="intro-pill-label">Spark</span>
+          <span class="intro-pill-knob">
+            <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor">
+              <g transform="translate(16 16)">
+                <ellipse rx="3.4" ry="11" transform="rotate(0)" />
+                <ellipse rx="3.4" ry="11" transform="rotate(45)" />
+                <ellipse rx="3.4" ry="11" transform="rotate(90)" />
+                <ellipse rx="3.4" ry="11" transform="rotate(135)" />
+              </g>
+            </svg>
+          </span>
+        </span>
+      </div>
+
+      <!-- Beat 2: Idea -> Sketch -> Code -->
+      <div class="intro-scene intro-scene-2" id="introScene2">
+        <div class="intro-word-cycle">
+          <span class="intro-cycle-word w1">Idea</span>
+          <span class="intro-cycle-word w2">Sketch</span>
+          <span class="intro-cycle-word w3">Code</span>
+        </div>
+      </div>
+
+      <!-- Beat 3: Turning ideas into [experiences] -->
+      <div class="intro-scene intro-scene-3" id="introScene3">
+        <div class="intro-stack-line">
+          <span class="intro-accent">Turning</span>
+          <span class="intro-plain">ideas</span>
+        </div>
+        <div class="intro-stack-line">
+          <span class="intro-plain">into</span>
+          <span class="intro-select-box">
+            <strong>experiences</strong>
+            <i class="h h-tl"></i><i class="h h-tr"></i><i class="h h-bl"></i><i class="h h-br"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Beat 4: DHANANJAI with stacked ghost echoes -->
+      <div class="intro-scene intro-scene-4" id="introScene4">
+        <span class="mono-label intro-kicker">CODE · ART · PLAY</span>
+        <div class="intro-brand-stack">
+          <span class="intro-brand-echo e1" aria-hidden="true">DHANANJAI</span>
+          <span class="intro-brand-echo e2" aria-hidden="true">DHANANJAI</span>
+          <div class="intro-brand">DHANANJAI</div>
+          <span class="intro-brand-echo e3" aria-hidden="true">DHANANJAI</span>
+          <span class="intro-brand-echo e4" aria-hidden="true">DHANANJAI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connected vermilion pillar that morphs into .hero-stripe -->
+    <div class="intro-morph-stripe" id="introMorphStripe" aria-hidden="true"></div>
+
+    <!-- Smooth iris portal curtain into the light portfolio background -->
+    <div class="intro-iris" id="introIris" aria-hidden="true"></div>
+
+    <!-- Skip button (always crisp & accessible) -->
+    <button type="button" class="intro-skip-btn" id="introSkipBtn">SKIP INTRO →</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Subtle persistent background registration grid -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Quick Navigation Drawer -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-panel" role="dialog" aria-label="Site navigation">
+      <div class="menu-top">
+        <span class="mono-label">NAVIGATION</span>
+        <button class="icon-btn" id="menuCloseBtn" aria-label="Close menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+      <nav class="menu-links">
+        <a href="#hero" class="menu-link"><span>01</span>Hero Showcase</a>
+        <a href="#works" class="menu-link"><span>02</span>Selected Works</a>
+        <a href="#playground" class="menu-link"><span>03</span>Sports, Art &amp; Games</a>
+        <a href="#about" class="menu-link"><span>04</span>About &amp; Capabilities</a>
+        <a href="#contact" class="menu-link"><span>05</span>Contact</a>
+      </nav>
+      <div class="menu-bottom">
+        <div>
+          <span class="mono-label">MOTION</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button class="pill-btn" id="motionToggleBtn" type="button" style="margin-top:0;">Auto-orbit: ON</button>
+            <button class="pill-btn" id="replayIntroBtn" type="button" style="margin-top:0;background:var(--accent);">↺ Intro</button>
+          </div>
+        </div>
+        <div class="menu-email">
+          <span class="mono-label">DIRECT</span>
+          <a href="mailto:dhananjairathi@gmail.com" id="menuEmailLink">dhananjairathi@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HERO SECTION — Faithful 100svh Swiss Kinetic Showcase
+       ========================================================= -->
+  <section class="hero" id="hero">
+    <!-- Bold vermilion center vertical accent stripe -->
+    <div class="hero-stripe" aria-hidden="true"></div>
+
+    <!-- Architectural crosshair (+) registration marks -->
+    <div class="crosshairs" aria-hidden="true">
+      <span class="ch ch-1"></span>
+      <span class="ch ch-2"></span>
+      <span class="ch ch-3"></span>
+      <span class="ch ch-4"></span>
+      <span class="ch ch-5"></span>
+      <span class="ch ch-6"></span>
+      <span class="ch ch-7"></span>
+      <span class="ch ch-8"></span>
+    </div>
+
+    <!-- Top Chrome -->
+    <header class="hero-header">
+      <a href="#hero" class="welcome-mark" aria-label="Back to top">
+        <span>WELCOME</span>
+        <span>TO MY</span>
+      </a>
+
+      <button class="emblem-btn" id="menuOpenBtn" aria-label="Open navigation menu" title="Menu">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1">
+          <!-- Crisp octagonal registration badge matching reference video -->
+          <polygon points="14,5 26,5 35,14 35,26 26,35 14,35 5,26 5,14" />
+          <line x1="20" y1="8" x2="20" y2="32" />
+          <line x1="8" y1="20" x2="32" y2="20" />
+          <circle cx="20" cy="20" r="6" fill="#E2E3E5" stroke="currentColor" stroke-width="2" />
+          <circle cx="20" cy="20" r="2" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Mid-edge navigation triangle pointers -->
+    <button class="side-arrow side-arrow-left" id="prevCardBtn" aria-label="Previous card" title="Previous card">
+      <svg viewBox="0 0 12 16" width="10" height="14" fill="currentColor">
+        <polygon points="0,0 12,8 0,16" />
+      </svg>
+    </button>
+    <button class="side-arrow side-arrow-right" id="nextCardBtn" aria-label="Next card" title="Next card">
+      <svg viewBox="0 0 12 16" width="10" height="14" fill="currentColor">
+        <polygon points="12,0 0,8 12,16" />
+      </svg>
+    </button>
+
+    <!-- Dual-row kinetic undulating PORTFOLIO headline -->
+    <div class="hero-type-stage" id="typeStage" aria-label="Portfolio">
+      <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+      <!-- Subtle wavy accent rule -->
+      <svg class="wave-rule" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+        <path id="waveRulePath" d="M 0 20 Q 150 2 300 20 T 600 20 T 900 20 T 1200 20" fill="none" stroke="#111111" stroke-width="1.2" opacity="0.35" />
+      </svg>
+
+      <div class="type-row type-row-top" id="typeRowTop" aria-hidden="true"></div>
+      <div class="type-row type-row-bottom" id="typeRowBottom" aria-hidden="true"></div>
+    </div>
+
+    <!-- Name & Role flanking the vertical red bar -->
+    <div class="hero-meta-row">
+      <span class="meta-name" id="heroName">DHANANJAI</span>
+      <span class="meta-role" id="heroRole">DEVELOPER · CREATIVE · GAMER</span>
+    </div>
+
+    <!-- Bottom Rotating Radial Card Fan -->
+    <div class="fan-stage" id="fanStage" aria-label="Featured portfolio cards carousel">
+      <div class="fan-track" id="fanTrack">
+        <!-- Cards injected by app.js -->
+      </div>
+
+      <!-- Bottom center rotating circular dial -->
+      <div class="dial" id="dialBtn" role="button" tabindex="0" aria-label="Open active card details">
+        <svg class="dial-ring" viewBox="0 0 280 280" aria-hidden="true">
+          <defs>
+            <path id="dialCirclePath" d="M 140,140 m -106,0 a 106,106 0 1,1 212,0 a 106,106 0 1,1 -212,0" />
+          </defs>
+          <text class="dial-ring-text">
+            <textPath href="#dialCirclePath" startOffset="0%">
+              • PORTFOLIO • PORTFOLIO • PORTFOLIO • PORTFOLIO • PORTFOLIO •
+            </textPath>
+          </text>
+        </svg>
+        <div class="dial-center">
+          <span class="dial-pointer" aria-hidden="true">▲</span>
+          <span class="dial-label" id="dialLabel">ME</span>
+          <span class="dial-hint" id="dialHint">CLICK TO OPEN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle scroll cue -->
+    <a href="#works" class="scroll-cue" aria-label="Scroll to selected works">
+      <span>INDEX</span>
+      <span class="scroll-cue-line"></span>
+    </a>
+  </section>
+
+  <!-- =========================================================
+       SELECTED WORKS INDEX
+       ========================================================= -->
+  <section class="section works-section" id="works">
+    <div class="section-header">
+      <div>
+        <span class="mono-label accent-text">02 / ARCHIVE</span>
+        <h2 class="section-title">SELECTED WORKS</h2>
+      </div>
+      <p class="section-lead">
+        Projects I'm actively building, my core stack (Python, C++, Bash), competitive programming milestones, and the things I love doing off-screen.
+      </p>
+    </div>
+
+    <div class="works-list" id="worksList">
+      <!-- Populated from PORTFOLIO_DATA -->
+    </div>
+
+    <!-- Live GitHub Profile & Repos Strip -->
+    <div class="github-strip reveal" id="githubStrip">
+      <div class="github-strip-head">
+        <div>
+          <span class="mono-label accent-text">LIVE FEED · GITHUB</span>
+          <h3>github.com/dhananjai01</h3>
+        </div>
+        <div class="github-stats" id="githubStats">
+          <div class="gh-stat"><strong id="ghRepos">--</strong><span class="mono-label">REPOS</span></div>
+          <div class="gh-stat"><strong id="ghFollowers">--</strong><span class="mono-label">FOLLOWERS</span></div>
+          <a href="https://github.com/dhananjai01" target="_blank" rel="noreferrer" class="pill-outline-btn">VIEW PROFILE ↗</a>
+        </div>
+      </div>
+      <div class="github-repos-grid" id="githubReposGrid">
+        <!-- Populated from live GitHub API with graceful fallback -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE PLAYGROUND — Badminton, Basketball, Drawings & Games
+       ========================================================= -->
+  <section class="section playground-section" id="playground">
+    <div class="section-header">
+      <div>
+        <span class="mono-label accent-text">03 / OFF-SCREEN &amp; INTERACTIVE</span>
+        <h2 class="section-title">PLAY, DRAW &amp; EXPLORE</h2>
+      </div>
+      <p class="section-lead">
+        Click on <mark class="hl">Badminton</mark> or <mark class="hl">Basketball</mark> to play live, or browse the organized artwork gallery below.
+      </p>
+    </div>
+
+    <div class="playground-grid">
+      <!-- BADMINTON INTERACTIVE COURT -->
+      <article class="play-card" id="badmintonCard">
+        <div class="play-card-top">
+          <div>
+            <span class="mono-label accent-text">SPORT 01</span>
+            <h3>BADMINTON</h3>
+          </div>
+          <div class="play-stat">
+            <span class="mono-label">RALLY</span>
+            <strong id="badmintonScore">0</strong>
+          </div>
+        </div>
+        <div class="canvas-stage" id="badmintonStage" role="button" tabindex="0" aria-label="Click to play badminton">
+          <canvas id="badmintonCanvas" width="600" height="360"></canvas>
+          <span class="stage-prompt" id="badmintonPrompt">CLICK TO SMASH ↗</span>
+        </div>
+        <p class="play-caption">Click anywhere on the court to jump, swing, and rally the shuttlecock across the net.</p>
+      </article>
+
+      <!-- BASKETBALL INTERACTIVE COURT -->
+      <article class="play-card" id="basketballCard">
+        <div class="play-card-top">
+          <div>
+            <span class="mono-label accent-text">SPORT 02</span>
+            <h3>BASKETBALL</h3>
+          </div>
+          <div class="play-stat">
+            <span class="mono-label">POINTS</span>
+            <strong id="basketballScore">0</strong>
+          </div>
+        </div>
+        <div class="canvas-stage" id="basketballStage" role="button" tabindex="0" aria-label="Click to shoot basketball">
+          <canvas id="basketballCanvas" width="600" height="360"></canvas>
+          <span class="stage-prompt" id="basketballPrompt">CLICK TO SHOOT ↗</span>
+        </div>
+        <p class="play-caption">Click to dribble, jump, and shoot a jumper through the hoop with live net swish physics.</p>
+      </article>
+
+      <!-- ORGANIZED DRAWINGS GALLERY -->
+      <article class="play-card play-card-wide" id="drawingsCard">
+        <div class="play-card-top">
+          <div>
+            <span class="mono-label accent-text">ARTWORK · 05 PIECES</span>
+            <h3>DRAWINGS</h3>
+          </div>
+          <span class="mono-label">CLICK ANY PIECE TO EXPAND</span>
+        </div>
+        <div class="drawings-gallery" id="drawingsGallery" aria-label="Dhananjai drawings gallery"></div>
+      </article>
+
+      <!-- GAMES SECTION — 4 FAVORITE GAMES SHELF -->
+      <article class="play-card play-card-games" id="gamesCard">
+        <div class="play-card-top">
+          <div>
+            <span class="mono-label accent-text">GAMING · 04 FAVORITES</span>
+            <h3>GAMES</h3>
+          </div>
+          <span class="mono-label" style="color:rgba(255,255,255,0.68);">RDR2 IS #1</span>
+        </div>
+
+        <div class="games-grid">
+          <a class="game-card is-fav" href="https://www.rockstargames.com/reddeadredemption2" target="_blank" rel="noreferrer">
+            <div class="game-card-media">
+              <img src="assets/rdr2.jpg" alt="Red Dead Redemption II" loading="lazy" />
+              <span class="game-badge">#1 FAV</span>
+            </div>
+            <div class="game-card-info">
+              <strong>Red Dead Redemption II</strong>
+              <span>Open World · Western</span>
+            </div>
+          </a>
+
+          <a class="game-card" href="https://store.steampowered.com/app/2651280/Marvels_SpiderMan_2/" target="_blank" rel="noreferrer">
+            <div class="game-card-media">
+              <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2651280/header.jpg" alt="Marvel's Spider-Man 2" loading="lazy" />
+              <span class="game-badge">ACTION</span>
+            </div>
+            <div class="game-card-info">
+              <strong>Marvel's Spider-Man 2</strong>
+              <span>Action · Superhero</span>
+            </div>
+          </a>
+
+          <a class="game-card" href="https://store.steampowered.com/app/1659420/UNCHARTED_Legacy_of_Thieves_Collection/" target="_blank" rel="noreferrer">
+            <div class="game-card-media">
+              <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659420/header.jpg" alt="Uncharted: Legacy of Thieves Collection" loading="lazy" />
+              <span class="game-badge">ADVENTURE</span>
+            </div>
+            <div class="game-card-info">
+              <strong>Uncharted</strong>
+              <span>Adventure · Story</span>
+            </div>
+          </a>
+
+          <a class="game-card" href="https://store.steampowered.com/app/1245620/ELDEN_RING/" target="_blank" rel="noreferrer">
+            <div class="game-card-media">
+              <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" alt="Elden Ring" loading="lazy" />
+              <span class="game-badge">RPG</span>
+            </div>
+            <div class="game-card-info">
+              <strong>Elden Ring</strong>
+              <span>Action RPG · Souls</span>
+            </div>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ABOUT & CAPABILITIES
+       ========================================================= -->
+  <section class="section about-section" id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <span class="mono-label accent-text">03 / PROFILE</span>
+        <h2 class="section-title">CODE,<br />ART &amp;<br />OFF-SCREEN</h2>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-num">03</span>
+            <span class="mono-label">CORE LANGS</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">01</span>
+            <span class="mono-label">ACTIVE APP</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">ICPC</span>
+            <span class="mono-label">PARTICIPANT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <p class="about-bio" id="aboutBio">
+          Hey, I'm <mark class="hl">Dhananjai</mark>. I build clean, practical web apps and write <mark class="hl">Python, C++, and Bash</mark>. When I'm not coding or solving algorithms, you'll find me on the badminton or basketball court, drawing, listening to music, or roaming the frontier in Red Dead Redemption 2.
+        </p>
+
+        <div class="capabilities-grid">
+          <div class="cap-card">
+            <span class="mono-label">01 / SKILLS</span>
+            <h3>Python · C++ · Bash</h3>
+            <p>Problem solving, algorithmic thinking, automation scripts, and clean systems fundamentals.</p>
+          </div>
+          <div class="cap-card">
+            <span class="mono-label">02 / BUILDING</span>
+            <h3>Checklist Web App</h3>
+            <p>Currently working on a fast, distraction-free checklist web app built from scratch.</p>
+          </div>
+          <div class="cap-card">
+            <span class="mono-label">03 / ACHIEVEMENTS</span>
+            <h3>ICPC &amp; Hacktoberfest</h3>
+            <p>ICPC participant tackling competitive programming challenges, plus Hacktoberfest open-source participant.</p>
+          </div>
+          <div class="cap-card">
+            <span class="mono-label">04 / HOBBIES</span>
+            <h3>Sports, Art &amp; RDR2</h3>
+            <p>Badminton, basketball, drawing, listening to music, and playing video games — Red Dead Redemption 2 is my all-time favorite.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT FOOTER
+       ========================================================= -->
+  <footer class="section contact-section" id="contact">
+    <div class="contact-top">
+      <span class="mono-label accent-text">04 / GET IN TOUCH</span>
+      <span class="mono-label">AVAILABLE FOR FREELANCE &amp; COLLABORATION</span>
+    </div>
+
+    <div class="contact-cta-wrap">
+      <a href="mailto:dhananjairathi@gmail.com" class="contact-big-link" id="contactEmailBig">
+        LET'S<br /><span class="outline-text">TALK</span><span class="accent-dot">.</span>
+      </a>
+    </div>
+
+    <div class="contact-actions">
+      <button class="copy-email-btn" id="copyEmailBtn" type="button">
+        <span id="copyEmailText">dhananjairathi@gmail.com</span>
+        <span class="copy-badge" id="copyBadge">COPY</span>
+      </button>
+
+      <div class="social-links" id="socialLinks">
+        <a href="https://github.com/dhananjai01" target="_blank" rel="noreferrer">GITHUB / dhananjai01 ↗</a>
+        <a href="mailto:dhananjairathi@gmail.com">EMAIL ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="mono-label">© 2026 <span id="footerName">DHANANJAI</span></span>
+      <span class="mono-label">BUILT WITH PYTHON · C++ · BASH SPIRIT</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CASE STUDY / CARD DETAIL MODAL DRAWER
+       ========================================================= -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <article class="modal-drawer" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-topbar">
+        <span class="mono-label" id="modalIndex">CASE 01 / 07</span>
+        <div class="modal-nav-group">
+          <button class="icon-btn" id="modalPrevBtn" aria-label="Previous project">←</button>
+          <button class="icon-btn" id="modalNextBtn" aria-label="Next project">→</button>
+          <button class="icon-btn" id="modalCloseBtn" aria-label="Close details">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-visual" id="modalVisual"></div>
+        <div class="modal-content">
+          <div class="modal-tags" id="modalTags"></div>
+          <h2 class="modal-title" id="modalTitle">Project Title</h2>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+
+          <div class="modal-meta-grid">
+            <div>
+              <span class="mono-label">YEAR</span>
+              <strong id="modalYear">2025</strong>
+            </div>
+            <div>
+              <span class="mono-label">ROLE</span>
+              <strong id="modalRole">Art Direction</strong>
+            </div>
+            <div>
+              <span class="mono-label">CLIENT</span>
+              <strong id="modalClient">Studio</strong>
+            </div>
+          </div>
+
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="modal-palette-row">
+            <span class="mono-label">PALETTE</span>
+            <div class="palette-swatches" id="modalSwatches"></div>
+          </div>
+
+          <div class="modal-actions">
+            <a href="#contact" class="primary-btn" id="modalCtaBtn">Commission Similar Work →</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- =========================================================
+       DRAWINGS LIGHTBOX VIEWER
+       ========================================================= -->
+  <div class="modal-overlay" id="sketchbookOverlay" aria-hidden="true">
+    <article class="modal-drawer sketchbook-drawer" role="dialog" aria-modal="true" aria-labelledby="sketchbookTitle">
+      <div class="modal-topbar">
+        <span class="mono-label" id="sketchbookCounter">DRAWING 01 / 05</span>
+        <div class="modal-nav-group">
+          <button class="icon-btn" id="sketchPrevBtn" aria-label="Previous drawing">←</button>
+          <button class="icon-btn" id="sketchNextBtn" aria-label="Next drawing">→</button>
+          <button class="icon-btn" id="sketchCloseBtn" aria-label="Close viewer">✕</button>
+        </div>
+      </div>
+
+      <div class="sketchbook-body">
+        <div class="lightbox-frame">
+          <img id="lightboxImg" src="" alt="" />
+        </div>
+        <div class="sketchbook-footer">
+          <div>
+            <h2 class="sketchbook-title" id="sketchbookTitle">Drawing Title</h2>
+            <p class="mono-label" id="sketchbookMeta">MEDIUM</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script src="app.js?v=22"></script>
+</body>
+</html>
